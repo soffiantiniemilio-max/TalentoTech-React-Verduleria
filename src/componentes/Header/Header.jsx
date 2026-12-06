@@ -1,11 +1,14 @@
 import { Link, NavLink } from 'react-router-dom';
 import CartWidget from '../CartWidget/CartWidget.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import styles from './Header.module.css';
 
 // NavLink es como Link, pero sabe si su ruta está activa (para resaltarla).
 const claseLink = ({ isActive }) => (isActive ? `${styles.link} ${styles.activo}` : styles.link);
 
 function Header() {
+  const { usuario, cerrarSesion } = useAuth();
+
   return (
     <header className={styles.header}>
       <p className={styles.aviso}>Envío a domicilio en Pilar y alrededores · Frutas, verduras y sabores regionales</p>
@@ -24,6 +27,14 @@ function Header() {
         <nav aria-label="Principal" className={styles.nav}>
           <NavLink to="/" end className={claseLink}>Inicio</NavLink>
           <NavLink to="/productos" className={claseLink}>Productos</NavLink>
+          <NavLink to="/nosotros" className={claseLink}>Nosotros</NavLink>
+          {/* Renderizado condicional según quién esté logueado */}
+          {usuario?.rol === 'admin' && <NavLink to="/admin" className={claseLink}>Admin</NavLink>}
+          {usuario ? (
+            <button type="button" className={styles.link} onClick={cerrarSesion}>Salir</button>
+          ) : (
+            <NavLink to="/login" className={claseLink}>Ingresar</NavLink>
+          )}
           <CartWidget />
         </nav>
       </div>

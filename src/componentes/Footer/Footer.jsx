@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
+import { obtenerEquipo } from '../../services/equipoServices.js';
 import styles from './Footer.module.css';
 
-// Footer: datos de la empresa + tarjetas del equipo (leídas de equipo.json).
+// Footer: datos de la empresa + tarjetas del equipo (leídas de Firestore).
 function Footer() {
   const [equipo, setEquipo] = useState([]);
 
   useEffect(() => {
-    fetch('/data/equipo.json')
-      .then((res) => res.json())
+    obtenerEquipo()
       .then((datos) => setEquipo(datos))
       .catch(() => setEquipo([]));
   }, []);
@@ -48,7 +48,7 @@ function Footer() {
 
       <div className={`contenedor ${styles.legal}`}>
         <span>© 2026 Verdulería del Barrio</span>
-        <span>Pre-entrega React · Talento Tech</span>
+        <span>Proyecto final React · Talento Tech</span>
       </div>
     </footer>
   );

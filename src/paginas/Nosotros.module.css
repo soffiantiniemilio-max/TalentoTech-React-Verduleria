@@ -1,0 +1,37 @@
+.pagina { padding-top: 48px; display: flex; flex-direction: column; gap: 16px; }
+.bajada { max-width: 60ch; margin: 0; }
+/* flex + wrap: las tarjetas bajan de renglón cuando no entran (responsive) */
+.grilla {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.tarjeta {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--blanco);
+  border: 1px solid #e3e8df;
+  text-align: center;
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--blanco);
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nombre { font-size: 20px; margin: 0; }
+.rol { margin: 0; color: var(--tierra); }

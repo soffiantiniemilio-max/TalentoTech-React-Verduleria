@@ -4,7 +4,7 @@ import ItemListContainer from '../componentes/ItemListContainer/ItemListContaine
 import styles from './Inicio.module.css';
 
 // Filtros que le pasamos a ItemListContainer por props.
-const esDestacadoDeVerduleria = (p) => p.destacado && p.categoria !== 'delicatessen';
+const esOfertaDeVerduleria = (p) => p.oferta && p.categoria !== 'delicatessen';
 const esDelicatessen = (p) => p.categoria === 'delicatessen';
 
 const PASOS = [
@@ -55,12 +55,12 @@ function Inicio() {
       <section className={`contenedor ${styles.seccion}`}>
         <div className={styles.encabezado}>
           <div>
-            <h2>Destacados de la semana</h2>
+            <h2>Ofertas de la semana</h2>
             <p>Lo más fresco que entró al local.</p>
           </div>
           <Link to="/productos" className={styles.verTodos}>Ver todos los productos</Link>
         </div>
-        <ItemListContainer filtro={esDestacadoDeVerduleria} limite={4} />
+        <ItemListContainer filtro={esOfertaDeVerduleria} limite={4} />
       </section>
 
       <section className={styles.regionales}>

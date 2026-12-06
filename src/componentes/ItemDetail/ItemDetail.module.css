@@ -73,3 +73,9 @@
 .aviso { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--verde-suave); color: var(--verde-oscuro); }
 .aviso a { font-weight: 700; color: var(--verde-oscuro); }
 .sinStock { margin: 0; color: var(--tierra); font-weight: 600; }
+
+.marco { position: relative; }
+.sello { position: absolute; top: -18px; right: -14px; }
+.tachado { font-size: 20px; font-weight: 400; color: var(--texto-suave); }
+.promo { margin: 0; font-weight: 700; color: var(--rojo); }
+.invitacion { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--tierra-claro); color: var(--tierra); font-weight: 600; }

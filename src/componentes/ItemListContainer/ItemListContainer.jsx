@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import ItemList from '../ItemList/ItemList.jsx';
+import { obtenerCatalogo } from '../../services/productosServices.js';
+import { useAuth } from '../../context/AuthContext.jsx';
 import styles from './ItemListContainer.module.css';
 
 const CATEGORIAS = [
@@ -9,9 +11,9 @@ const CATEGORIAS = [
   { id: 'delicatessen', label: 'Delicatessen regionales' },
 ];
 
-// CONTAINER: tiene la lógica (fetch + estados) y le pasa los datos a ItemList.
+// CONTAINER: tiene la lógica (lectura de Firestore + estados) y le pasa los datos a ItemList.
 // Props opcionales:
-//  - filtro: función para quedarse con algunos productos (ej. los destacados)
+//  - filtro: función para quedarse con algunos productos (ej. las ofertas)
 //  - limite: cuántos mostrar como máximo
 //  - mostrarFiltros: si muestra los botones de categoría
 function ItemListContainer({ filtro, limite, mostrarFiltros = false }) {
@@ -19,19 +21,17 @@ function ItemListContainer({ filtro, limite, mostrarFiltros = false }) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const [categoria, setCategoria] = useState('todos');
+  const { usuario } = useAuth();
+  const logueado = Boolean(usuario);
 
-  // Se ejecuta UNA vez, cuando el componente aparece en pantalla.
+  // Lee los productos de Firestore con las promociones del día ya aplicadas.
+  // Se vuelve a ejecutar si el cliente inicia o cierra sesión (cambian las promos para registrados).
   useEffect(() => {
-    fetch('/data/productos.json')
-      .then((res) => {
-        // fetch NO entra al catch con un 404: lo tenemos que avisar nosotros.
-        if (!res.ok) throw new Error('No se pudieron cargar los productos.');
-        return res.json();
-      })
+    obtenerCatalogo(logueado)
       .then((datos) => setProductos(datos))
-      .catch((err) => setError(err.message))
+      .catch(() => setError('No se pudieron cargar los productos.'))
       .finally(() => setCargando(false));
-  }, []);
+  }, [logueado]);
 
   if (cargando) return <p className={styles.estado}>Cargando productos...</p>;
   if (error) return <p className={`${styles.estado} ${styles.error}`}>⚠ {error}</p>;

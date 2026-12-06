@@ -47,6 +47,7 @@
 .nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap; /* en el celular los links bajan de renglón en vez de romperse */
   gap: 8px;
 }
 .link {
@@ -58,6 +59,12 @@
   color: var(--texto);
   font-weight: 600;
   text-decoration: none;
+  /* para que el botón "Salir" se vea igual que los links */
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 .link:hover { background: var(--verde-suave); color: var(--texto); }
 .activo { background: var(--verde-claro); color: var(--verde-oscuro); }

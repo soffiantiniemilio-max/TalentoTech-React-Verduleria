@@ -9,6 +9,9 @@ function Cart() {
   const { cart, removeFromCart, clearCart, getCartQuantity, getCartTotal } = useCart();
   const [confirmado, setConfirmado] = useState(false);
 
+  // Cuánto se ahorra con las promociones (diferencia entre precio de lista y precio rebajado)
+  const ahorro = cart.reduce((acc, item) => acc + ((item.precioOriginal ?? item.precio) - item.precio) * item.quantity, 0);
+
   const confirmarPedido = () => {
     // Por ahora es una simulación: el envío real necesita backend.
     setConfirmado(true);
@@ -47,6 +50,7 @@ function Cart() {
                 <Link to={`/producto/${item.id}`} className={styles.nombre}>{item.nombre}</Link>
                 <span className={styles.detalle}>
                   {formatearPrecio(item.precio)} / {item.unidad} · Cantidad: {item.quantity}
+                  {item.descuento && ` · 🎉 ${item.descuento}% off`}
                 </span>
               </div>
               <strong>{formatearPrecio(item.precio * item.quantity)}</strong>
@@ -67,7 +71,10 @@ function Cart() {
 
         <aside className={styles.resumen}>
           <h2>Resumen</h2>
-          <p className={styles.linea}><span>Productos ({getCartQuantity()})</span><span>{formatearPrecio(getCartTotal())}</span></p>
+          <p className={styles.linea}><span>Productos ({getCartQuantity()})</span><span>{formatearPrecio(getCartTotal() + ahorro)}</span></p>
+          {ahorro > 0 && (
+            <p className={styles.linea}><span>Ahorro por promociones</span><span>−{formatearPrecio(ahorro)}</span></p>
+          )}
           <p className={styles.linea}><span>Envío</span><span>A coordinar</span></p>
           <p className={`${styles.linea} ${styles.total}`}><span>Total</span><span>{formatearPrecio(getCartTotal())}</span></p>
           <button type="button" className="boton" onClick={confirmarPedido}>Confirmar pedido</button>

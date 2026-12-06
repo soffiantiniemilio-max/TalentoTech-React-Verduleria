@@ -1,28 +1,25 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ItemDetail from '../ItemDetail/ItemDetail.jsx';
+import { obtenerProductoDelCatalogo } from '../../services/productosServices.js';
+import { useAuth } from '../../context/AuthContext.jsx';
 
 // CONTAINER del detalle: lee el :id de la URL, busca el producto y se lo pasa a ItemDetail.
 function ItemDetailContainer() {
-  const { id } = useParams(); // ¡Ojo! llega como texto: "3", no 3
+  const { id } = useParams(); // llega como texto ("3"), igual que los ids de Firestore
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const { usuario } = useAuth();
+  const logueado = Boolean(usuario);
 
   useEffect(() => {
-    fetch('/data/productos.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('No se pudo cargar el producto.');
-        return res.json();
-      })
-      .then((datos) => {
-        // find() devuelve undefined si no lo encuentra
-        const encontrado = datos.find((p) => String(p.id) === id);
-        setProducto(encontrado ?? null);
-      })
-      .catch((err) => setError(err.message))
+    // getDoc trae UN documento por su id; si no existe, el servicio devuelve null
+    obtenerProductoDelCatalogo(id, logueado)
+      .then((encontrado) => setProducto(encontrado))
+      .catch(() => setError('No se pudo cargar el producto.'))
       .finally(() => setCargando(false));
-  }, [id]); // si cambia el id en la URL, vuelve a buscar
+  }, [id, logueado]); // si cambia el id en la URL o la sesión, vuelve a buscar
 
   if (cargando) return <p className="contenedor" style={{ padding: '48px 20px' }}>Cargando producto...</p>;
   if (error) return <p className="contenedor" style={{ padding: '48px 20px' }}>⚠ {error}</p>;

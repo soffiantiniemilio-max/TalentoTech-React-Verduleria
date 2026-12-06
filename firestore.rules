@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ¿El usuario logueado tiene rol admin en la colección "usuarios"?
+    function esAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    // Catálogo y equipo: los ve cualquiera; solo el admin los modifica
+    match /productos/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+    match /equipo/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Cupones: cualquiera puede leer uno (para aplicarlo); solo el admin crea o borra
+    match /cupones/{codigo} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Roles: cada usuario lee solo el suyo; nadie se autoasigna "admin" desde la app
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

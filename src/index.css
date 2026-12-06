@@ -82,3 +82,107 @@ button { font-family: inherit; }
   cursor: pointer;
 }
 .botonSecundario:hover { background: var(--verde-suave); color: var(--texto); }
+
+/* ---------- Formularios (login, registro, panel admin) ---------- */
+.formularioPagina {
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+.mensajeError { margin: 0; color: var(--rojo); font-weight: 600; }
+.mensajeOk { margin: 0; color: var(--verde-oscuro); background: var(--verde-suave); padding: 10px 12px; border-radius: 10px; font-weight: 600; }
+
+/* ---------- Panel admin ---------- */
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pestana {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+}
+.pestanaActiva { background: var(--verde); color: var(--blanco); border-color: var(--verde); }
+.pestanaActiva:hover { color: var(--blanco); }
+
+/* Formulario a la izquierda y listado a la derecha; en pantallas chicas, uno abajo del otro */
+.gestion { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.gestion .formulario { flex: 1 1 320px; max-width: 460px; }
+.gestionListado { flex: 2 1 360px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.filaCampos { display: flex; flex-wrap: wrap; gap: 12px; }
+.filaCampos .campo { flex: 1 1 110px; min-width: 0; }
+.campoCheck { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.filaBotones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.listado { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.filaListado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+}
+.filaInfo { display: flex; flex-direction: column; min-width: 0; }
+.filaInfo span { color: var(--texto-suave); font-size: 14px; }
+.botonPeligro {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--rojo);
+  background: var(--blanco);
+  color: var(--rojo);
+  cursor: pointer;
+}
+.botonPeligro:hover { background: var(--rojo); color: var(--blanco); }
+
+/* Lista de productos para tildar en una promoción: en 2 o 3 columnas según el ancho */
+.checklist {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 16px;
+}
+.checklist legend { font-weight: 700; padding: 0 6px; }
+.checklist .campoCheck { font-weight: 400; }
+.ayudaChecklist { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--texto-suave); }
