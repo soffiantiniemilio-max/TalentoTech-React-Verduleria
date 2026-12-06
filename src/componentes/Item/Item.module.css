@@ -50,3 +50,17 @@
 .sello { position: absolute; top: -10px; right: -8px; }
 .tachado { font-size: 15px; font-weight: 400; color: var(--texto-suave); }
 .invitacion { margin: 0; font-size: 13px; font-weight: 600; color: var(--tierra); }
+
+/* Celular: tarjeta compacta (miniatura) */
+@media (max-width: 600px) {
+  .card { padding: 8px; gap: 8px; }
+  .info { padding: 0 2px; gap: 4px; }
+  .chips { display: none; }              /* categoría y origen se ven en el detalle */
+  .nombre { font-size: 15px; }
+  .precio { font-size: 16px; }
+  .tachado { font-size: 12px; }
+  .unidad { font-size: 12px; }
+  .invitacion { font-size: 11px; }
+  .boton { min-height: 44px; font-size: 14px; }
+  .sello { top: -8px; right: -6px; transform: scale(0.75); transform-origin: top right; }
+}

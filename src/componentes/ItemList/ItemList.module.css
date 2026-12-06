@@ -3,3 +3,8 @@
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 20px;
 }
+
+/* Celular: miniaturas de a 2 por fila (en vez de una tarjeta enorme por fila) */
+@media (max-width: 600px) {
+  .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}

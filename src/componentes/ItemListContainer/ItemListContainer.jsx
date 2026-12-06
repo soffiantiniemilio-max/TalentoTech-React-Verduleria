@@ -4,6 +4,10 @@ import { obtenerCatalogo } from '../../services/productosServices.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import styles from './ItemListContainer.module.css';
 
+// Cuántos productos se muestran por tanda en el catálogo completo.
+// 8 llena filas justas tanto de 2 columnas (celular) como de 4 (compu).
+const POR_TANDA = 8;
+
 const CATEGORIAS = [
   { id: 'todos', label: 'Todos' },
   { id: 'fruta', label: 'Frutas' },
@@ -21,6 +25,7 @@ function ItemListContainer({ filtro, limite, mostrarFiltros = false }) {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const [categoria, setCategoria] = useState('todos');
+  const [cantidadVisible, setCantidadVisible] = useState(POR_TANDA); // para el botón "Ver más"
   const { usuario } = useAuth();
   const logueado = Boolean(usuario);
 
@@ -44,6 +49,17 @@ function ItemListContainer({ filtro, limite, mostrarFiltros = false }) {
   if (limite) {
     visibles = visibles.slice(0, limite);
   }
+  // En el catálogo completo (con filtros) mostramos de a tandas
+  const quedan = mostrarFiltros ? Math.max(0, visibles.length - cantidadVisible) : 0;
+  if (mostrarFiltros) {
+    visibles = visibles.slice(0, cantidadVisible);
+  }
+
+  // Al cambiar de categoría, volvemos a la primera tanda
+  const elegirCategoria = (id) => {
+    setCategoria(id);
+    setCantidadVisible(POR_TANDA);
+  };
 
   return (
     <div className={styles.contenedor}>
@@ -55,7 +71,7 @@ function ItemListContainer({ filtro, limite, mostrarFiltros = false }) {
               type="button"
               aria-pressed={cat.id === categoria}
               className={cat.id === categoria ? `${styles.filtro} ${styles.activo}` : styles.filtro}
-              onClick={() => setCategoria(cat.id)}
+              onClick={() => elegirCategoria(cat.id)}
             >
               {cat.label}
             </button>
@@ -67,6 +83,13 @@ function ItemListContainer({ filtro, limite, mostrarFiltros = false }) {
         <p className={styles.estado}>No hay productos en esta categoría.</p>
       ) : (
         <ItemList productos={visibles} />
+      )}
+
+      {/* Renderizado condicional: solo si quedan productos sin mostrar */}
+      {quedan > 0 && (
+        <button type="button" className={`botonSecundario ${styles.verMas}`} onClick={() => setCantidadVisible((c) => c + POR_TANDA)}>
+          Ver más productos (quedan {quedan})
+        </button>
       )}
     </div>
   );

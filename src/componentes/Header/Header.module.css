@@ -68,3 +68,8 @@
 }
 .link:hover { background: var(--verde-suave); color: var(--texto); }
 .activo { background: var(--verde-claro); color: var(--verde-oscuro); }
+
+/* Celular: el encabezado no queda fijo arriba, así deja lugar a los productos al bajar */
+@media (max-width: 600px) {
+  .header { position: static; }
+}

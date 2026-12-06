@@ -16,7 +16,7 @@ Tienda online de una verdulería de Pilar, con una sección de **delicatessen de
 | **Carrito** | Context API: agregar desde el detalle (con tope de stock), quitar, vaciar, total y ahorro por promociones | `context/CartContext.jsx` + `CartProvider.jsx`, `componentes/Cart` |
 | **Autenticación** | Login y registro con Firebase Auth, estado global con `AuthContext`, roles en la colección `usuarios` | `context/AuthContext.jsx` + `AuthProvider.jsx`, `paginas/Login.jsx`, `paginas/Registro.jsx` |
 | **Rutas protegidas** | `/admin` solo para el rol `admin`: sin sesión va a `/login`, sin permiso va al inicio | `componentes/RutaProtegida`, `App.jsx` |
-| **Diseño responsivo** | `flex` + `flex-wrap` y `grid` con `auto-fill`: las tarjetas y formularios se acomodan en pantallas chicas | `*.module.css`, `index.css` |
+| **Diseño responsivo** | `flex` + `flex-wrap` y `grid` con `auto-fill`: las tarjetas y formularios se acomodan en pantallas chicas. En el celular (`@media` hasta 600 px) el catálogo se ve en miniaturas de a 2 por fila, el encabezado no queda fijo y un botón "Ver más" muestra los productos de a 8 | `*.module.css`, `index.css`, `componentes/ItemListContainer` |
 
 ### Cómo funcionan las promociones
 

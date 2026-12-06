@@ -15,3 +15,4 @@
 .activo, .activo:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); color: var(--blanco); }
 .estado { padding: 24px 0; color: var(--texto-suave); font-size: 17px; }
 .error { color: var(--rojo); font-weight: 600; }
+.verMas { align-self: center; }
