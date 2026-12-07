@@ -69,6 +69,9 @@ Ideas que quedaron fuera del alcance de esta entrega:
 - **Cupón de cliente fiel de un solo uso.** Generado al confirmar una compra mayor a cierto monto, atado al usuario y que se invalida al usarse. Para que no se pueda falsificar, lo tiene que generar y validar un **servidor** (por ejemplo, Cloud Functions), no el navegador.
 - **Guardar los pedidos** en Firestore (hoy "Confirmar pedido" es una simulación) y el carrito en `localStorage` para que no se pierda al recargar.
 - **Subida de imágenes** desde el panel (hoy se carga la ruta o URL de la foto).
+- **Catálogo grande (cientos o miles de productos).** Para el cliente: buscador en tiempo real, más categorías y subcategorías, filtros combinables (en oferta, origen, rango de precio) y orden por precio o nombre. Para el rendimiento: hoy el botón "Ver más" descarga todo y recorta en el navegador; con miles de productos habría que paginar en la base (`limit` y `startAfter` de Firestore) y cargar la tanda siguiente al llegar al final (scroll infinito).
+- **Carga masiva de productos** desde una planilla (Excel/CSV), con la misma idea que `scripts/seed.js`, en vez de cargarlos uno por uno.
+- **Asistente de compra con IA.** Un chat donde el cliente pide, por ejemplo, "lo necesario para un locro para 10" y el asistente propone productos del catálogo. Condiciones: la IA consulta los precios, el stock y las promos reales de Firestore (no los inventa), solo propone y el cliente confirma antes de agregar al carrito, y la clave de la API de IA va en un servidor (por ejemplo, una función de Vercel), nunca en el código de React.
 
 ## Créditos de imágenes
 

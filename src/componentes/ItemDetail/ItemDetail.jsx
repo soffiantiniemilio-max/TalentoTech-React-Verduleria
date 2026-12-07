@@ -91,6 +91,9 @@ function ItemDetail({ producto }) {
               </p>
             )}
           </div>
+
+          {/* Siempre visible: para seguir mirando sin tener que usar la flecha del navegador */}
+          <Link to="/productos" className={`botonSecundario ${styles.volver}`}>← Seguir comprando</Link>
         </div>
       </div>
     </section>

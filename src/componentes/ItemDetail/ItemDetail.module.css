@@ -79,3 +79,4 @@
 .tachado { font-size: 20px; font-weight: 400; color: var(--texto-suave); }
 .promo { margin: 0; font-weight: 700; color: var(--rojo); }
 .invitacion { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--tierra-claro); color: var(--tierra); font-weight: 600; }
+.volver { align-self: center; }

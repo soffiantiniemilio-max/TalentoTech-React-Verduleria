@@ -11,7 +11,14 @@ function Header() {
 
   return (
     <header className={styles.header}>
-      <p className={styles.aviso}>Envío a domicilio en Pilar y alrededores · Frutas, verduras y sabores regionales</p>
+      <p className={styles.aviso}>
+        Envío a domicilio en Pilar y alrededores
+        {/* Renderizado condicional: el visitante ve la invitación; el cliente registrado, un saludo */}
+        {!usuario && (
+          <Link to="/registro" className={styles.avisoBoton}>Registrate y obtené descuentos</Link>
+        )}
+        {usuario && usuario.rol !== 'admin' && <span> · 🎉 Ya tenés tus descuentos de cliente registrado</span>}
+      </p>
 
       <div className={`contenedor ${styles.barra}`}>
         <Link to="/" className={styles.logo}>
