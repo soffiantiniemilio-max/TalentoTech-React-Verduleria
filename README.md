@@ -26,6 +26,8 @@ Tienda online de una verdulería de Pilar, con una sección de **delicatessen de
 4. Un producto puede tener **varias promos**: si coinciden, **no se suman**, se aplica la de **mayor descuento**.
 5. Una promo puede ser **solo para clientes registrados**: el descuento se aplica únicamente si el cliente inició sesión. A quien no inició sesión se le muestra una invitación ("🔒 -10 % para clientes registrados · Registrate").
 
+> **Importante para la corrección: las promociones vencen.** Cada promo tiene fecha de inicio y de fin, y fuera de ese período deja de aplicarse sola (es parte del funcionamiento). Las promos cargadas al momento de la entrega pueden haber vencido cuando se revise el proyecto, y en ese caso no se ven sellos de descuento en la tienda. Para comprobar el funcionamiento: entrar como admin → **Promociones** → crear una promo con fechas que incluyan el día de hoy → **"Elegir productos"** y tildar algunos → volver a **Productos**: aparecen el sello y el precio tachado. Esa misma promo se puede eliminar después.
+
 ## Seguridad
 
 - Las claves de Firebase están en `.env` (no se sube). `.env.example` muestra qué variables hacen falta.
