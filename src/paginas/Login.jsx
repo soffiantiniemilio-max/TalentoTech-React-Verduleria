@@ -1,17 +1,18 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { mensajeDeError } from '../utils/erroresAuth.js';
 
 function Login() {
-  const { usuario, iniciarSesion } = useAuth();
-  const navigate = useNavigate();
+  const { usuario, cargando, iniciarSesion } = useAuth();
   const [datos, setDatos] = useState({ email: '', password: '' });
   const [error, setError] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
-  // Si ya está logueado, no tiene sentido mostrar el login
+  // Cuando ya hay sesión (y conocemos el rol), mandamos a cada uno a su lugar:
+  // el admin al panel, el cliente al inicio. Esto también resuelve el "después de Ingresar".
   if (usuario) return <Navigate to={usuario.rol === 'admin' ? '/admin' : '/'} replace />;
+  if (cargando) return <p className="contenedor formularioPagina">Cargando...</p>;
 
   // Un solo manejador para los dos inputs: usa el "name" de cada uno
   const manejarCambio = (e) => setDatos({ ...datos, [e.target.name]: e.target.value });
@@ -22,7 +23,8 @@ function Login() {
     setEnviando(true);
     try {
       await iniciarSesion(datos.email, datos.password);
-      navigate('/admin'); // si no es admin, la ruta protegida lo manda al inicio
+      // No navegamos acá: cuando AuthProvider termina de leer el rol, este mismo componente
+      // se vuelve a dibujar y el <Navigate> de arriba lo lleva a /admin o al inicio.
     } catch (err) {
       setError(mensajeDeError(err.code));
     } finally {

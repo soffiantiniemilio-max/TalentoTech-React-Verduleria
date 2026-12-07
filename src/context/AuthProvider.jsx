@@ -19,6 +19,9 @@ export function AuthProvider({ children }) {
     // "Oyente" de Firebase: se ejecuta al cargar la app y cada vez que alguien entra o sale.
     const desuscribir = onAuthStateChanged(auth, async (usuarioFirebase) => {
       if (usuarioFirebase) {
+        // Mientras buscamos el rol, avisamos que estamos "cargando": así la ruta protegida espera
+        // y no rebota al login por un instante (el "pestañeo" que se veía al iniciar sesión).
+        setCargando(true);
         // Buscamos su rol. Si no tiene documento en "usuarios", es un usuario común.
         let rol = 'usuario';
         try {
